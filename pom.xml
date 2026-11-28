@@ -24,7 +24,7 @@
         <springdoc.version>2.8.13</springdoc.version>
         <!--
             Numer laboratorium, którego reguły projektu są aktywne.
-            Lokalnie podnosisz go sam na początku każdego laboratorium.
+            Lokalnie podnosisz go  sam na początku każdego laboratorium.
             W GitHub Actions tag lab-N uruchamia reguły laboratorium N.
         -->
         <lab>4</lab>
