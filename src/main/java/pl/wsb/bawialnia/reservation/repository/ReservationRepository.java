@@ -8,4 +8,6 @@ import java.util.List;
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
 
     List<Reservation> findByPlayRoom_Name(String name);
+
+    List<Reservation> findByCustomer_PhoneOrderByPeriod_StartsAtAsc(String phone);
 }
