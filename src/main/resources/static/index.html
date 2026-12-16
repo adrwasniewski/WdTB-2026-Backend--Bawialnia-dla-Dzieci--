@@ -58,13 +58,14 @@
       <li><b>LAB 02:</b> Dodano tabele sal zabaw, ofert i rezerwacji oraz przykładowe dane.</li>
       <li><b>LAB 03:</b> Dodano relacje między tabelami, repozytorium oraz schemat bazy danych.</li>
       <li><b>LAB 04:</b> Dodano repozytoria JPA, zapytania o rezerwacje i oferty oraz zestawienie liczby rezerwacji i dzieci w salach. Zapytania sprawdzono w testach P1–P3.</li>
+      <li><b>LAB 05</b> Udostępniliśmy listę i szczegóły rezerwacji, dodawanie z walidacją oraz raport obłożenia sal. API zgłasza brak danych i przekroczenie pojemności sali.</li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>
 
   <section class="card">
     <h2>1. Zajrzyjcie do bazy danych</h2>
-    <p>Aplikacja ma wbudowaną bazę H2. Na start jest w niej jedna tabela, <code>user_account</code>, z kontami z pliku <code>data.sql</code>.</p>
+    <p>W bazie H2 znajdziesz między innymi sale, klientów, oferty i rezerwacje. Aplikacja przy każdym starcie odtwarza dane z pliku <code>data.sql</code>.</p>
     <table>
       <tr><td>JDBC URL</td><td><code>jdbc:h2:file:./data/wdtb</code></td></tr>
       <tr><td>Użytkownik</td><td><code>sa</code></td></tr>
@@ -76,11 +77,14 @@
   </section>
 
   <section class="card">
-    <h2>2. Przydatne adresy</h2>
+    <h2>2. API rezerwacji</h2>
     <table>
       <tr><td>Konsola bazy</td><td><a href="/h2-console"><code>/h2-console</code></a></td></tr>
-      <tr><td>REST API</td><td><code>/api/…</code> (od LAB 05)</td></tr>
-      <tr><td>Dokumentacja API</td><td><a href="/swagger-ui.html"><code>/swagger-ui.html</code></a> (od LAB 05)</td></tr>
+      <tr><td>Lista rezerwacji</td><td><a href="/api/reservations"><code>GET /api/reservations</code></a></td></tr>
+      <tr><td>Rezerwacja nr 1</td><td><a href="/api/reservations/1"><code>GET /api/reservations/1</code></a></td></tr>
+      <tr><td>Obłożenie sal</td><td><a href="/api/reservations/room-load"><code>GET /api/reservations/room-load</code></a></td></tr>
+      <tr><td>Nowa rezerwacja</td><td><code>POST /api/reservations</code> w Swagger UI</td></tr>
+      <tr><td>Dokumentacja API</td><td><a href="/swagger-ui.html"><code>/swagger-ui.html</code></a></td></tr>
     </table>
   </section>
 </main>
