@@ -1,0 +1,62 @@
+### 1. Lista - 200
+GET http://localhost:8080/api/reservations
+
+### 2. Szczegoly - 200 (8 dzieci, status NEW)
+GET http://localhost:8080/api/reservations/1
+
+### 3. Raport przed POST - 200, sala 1: 2 rezerwacje i 20 dzieci
+GET http://localhost:8080/api/reservations/room-load
+
+### 4. Nieistniejaca rezerwacja - 404 po integracji
+GET http://localhost:8080/api/reservations/999999
+
+### 5. Bledna liczba dzieci - 400
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{
+  "customerId": 2,
+  "playRoomId": 1,
+  "offerId": 2,
+  "childrenCount": 0,
+  "startsAt": "2030-05-10T12:00:00"
+}
+
+### 6. 16 dzieci przy limicie 15 - 409
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{
+  "customerId": 2,
+  "playRoomId": 1,
+  "offerId": 2,
+  "childrenCount": 16,
+  "startsAt": "2030-05-10T12:00:00"
+}
+
+### 7. Brak sali - 404
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{
+  "customerId": 2,
+  "playRoomId": 999999,
+  "offerId": 2,
+  "childrenCount": 4,
+  "startsAt": "2030-05-10T12:00:00"
+}
+
+### 8. Zapis - 201 (uruchom raz na testowej bazie)
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{
+  "customerId": 2,
+  "playRoomId": 1,
+  "offerId": 2,
+  "childrenCount": 4,
+  "startsAt": "2030-05-10T12:00:00"
+}
+
+### 9. Raport po POST - 200, oczekiwany przyrost +1 i +4
+GET http://localhost:8080/api/reservations/room-load
