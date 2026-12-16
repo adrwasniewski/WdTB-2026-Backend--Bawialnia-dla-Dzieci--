@@ -12,6 +12,10 @@ import pl.wsb.bawialnia.reservation.application.ReservationService;
 import pl.wsb.bawialnia.reservation.dto.NewReservationRequestDTO;
 import pl.wsb.bawialnia.reservation.dto.ReservationSummaryDTO;
 
+import org.springframework.web.bind.annotation.PathVariable;
+import pl.wsb.bawialnia.reservation.dto.ReservationDetailsDTO;
+import pl.wsb.bawialnia.reservation.dto.RoomLoadDTO;
+
 import java.util.List;
 
 @RestController
@@ -34,5 +38,13 @@ public class ReservationController {
         return service.create(request);
     }
 
-    // B - szczegoly i raport
+    @GetMapping("/{id}")
+    public ReservationDetailsDTO byId(@PathVariable("id") Long id) {
+        return service.byId(id);
+    }
+
+    @GetMapping("/room-load")
+    public List<RoomLoadDTO> roomLoad() {
+        return service.roomLoad();
+    }
 }
